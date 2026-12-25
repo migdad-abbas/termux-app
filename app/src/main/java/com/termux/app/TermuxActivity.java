@@ -22,6 +22,9 @@ import android.view.ViewGroup;
 import android.view.WindowManager;
 import android.widget.EditText;
 import android.widget.ImageButton;
+import android.widget.ImageView;
+import android.graphics.BitmapFactory;
+import java.io.File;
 import android.widget.ListView;
 import android.widget.RelativeLayout;
 import android.widget.Toast;
@@ -214,6 +217,7 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
         super.onCreate(savedInstanceState);
 
         setContentView(R.layout.activity_termux);
+        loadCustomBackground();
 
         // Load termux shared preferences
         // This will also fail if TermuxConstants.TERMUX_PACKAGE_NAME does not equal applicationId
@@ -286,6 +290,7 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
         Logger.logDebug(LOG_TAG, "onStart");
 
         if (mIsInvalidState) return;
+        loadCustomBackground();
 
         mIsVisible = true;
 
@@ -302,6 +307,22 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
     }
 
     @Override
+
+    /** Load ~/.termux/background.jpg (or .png) as terminal background if present. */
+    private void loadCustomBackground() {
+        try {
+            ImageView bg = findViewById(R.id.kali_background);
+            if (bg == null) return;
+            File home = new File("/data/data/com.termux/files/home/.termux");
+            File img = new File(home, "background.jpg");
+            if (!img.exists()) img = new File(home, "background.png");
+            if (img.exists()) {
+                android.graphics.Bitmap bmp = BitmapFactory.decodeFile(img.getAbsolutePath());
+                if (bmp != null) bg.setImageBitmap(bmp);
+            }
+        } catch (Exception ignored) {}
+    }
+
     public void onResume() {
         super.onResume();
 
