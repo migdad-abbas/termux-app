@@ -306,8 +306,6 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
         registerTermuxActivityBroadcastReceiver();
     }
 
-    @Override
-
     /** Load ~/.termux/background.jpg (or .png) as terminal background if present. */
     private void loadCustomBackground() {
         try {
@@ -323,6 +321,7 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
         } catch (Exception ignored) {}
     }
 
+    @Override
     public void onResume() {
         super.onResume();
 
